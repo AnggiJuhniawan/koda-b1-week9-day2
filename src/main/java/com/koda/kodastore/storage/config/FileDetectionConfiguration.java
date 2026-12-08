@@ -24,16 +24,8 @@ public class FileDetectionConfiguration {
     }
 
     @Bean
-    @Lazy
-    public Tika taka() {
-        log.info("ChandraBean");
-
-        return new Tika();
-    }
-
-    @Bean
     @Profile("dev")
-    @DependsOn("taka")
+    @DependsOn("tika")
     public ApplicationRunner tikaDemoRunner(
             ObjectProvider<Tika> provider) {
         return args -> {
