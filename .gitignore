@@ -20,7 +20,6 @@ target/
 *.ipr
 
 ### NetBeans ###
-storage/
 /nbproject/private/
 /nbbuild/
 /dist/
