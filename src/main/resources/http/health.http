@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:9098
+@baseUrl = http://localhost:9099
 
 ### Health
 GET {{baseUrl}}/actuator/health
@@ -12,7 +12,7 @@ GET {{baseUrl}}/actuator/info
 GET {{baseUrl}}/actuator/prometheus
 
 ### PRODUCT
-GET {{baseUrl}}/api/v1/products/4
+GET {{baseUrl}}/api/v1/products/2
 Accept: application/json
 
 ### PRODUCT Pagination
@@ -41,3 +41,7 @@ Content-Type: application/json
 
 ### DELETE PRODUCT
 DELETE {{baseUrl}}/api/v1/products/5
+
+### Check Export Feature
+GET {{baseUrl}}/api/v1/products/export/status
+Accept: application/json

@@ -27,6 +27,13 @@ public class ProductService {
     private final ProductRepository repository;
     private final ProductProperties properties;
 
+    // public ProductService(@Qualifier("demoProductRepository") ProductRepository
+    // repository,
+    // ProductProperties properties) {
+    // this.repository = repository;
+    // this.properties = properties;
+    // }
+
     public Optional<Product> findById(long id) {
         if (id <= 0) {
             throw new IllegalArgumentException("id <= 0");

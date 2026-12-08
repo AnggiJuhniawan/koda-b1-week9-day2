@@ -4,11 +4,8 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.stereotype.Repository;
-
 import com.koda.kodastore.product.models.Product;
 
-@Repository
 public interface ProductRepository {
     Optional<Product> findById(long id);
 

@@ -13,6 +13,9 @@ kodastore:
   product:
     min-price: 1000
     max-page-size: 100
+  
+  export:
+    enabled: true
 
 
 springdoc:

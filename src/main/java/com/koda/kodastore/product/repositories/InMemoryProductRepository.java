@@ -11,6 +11,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
 import com.koda.kodastore.product.models.Product;
@@ -19,6 +20,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 
 @Repository
+@Primary
 public class InMemoryProductRepository implements ProductRepository {
     private static final Logger log = LoggerFactory.getLogger(InMemoryProductRepository.class);
 
@@ -56,7 +58,7 @@ public class InMemoryProductRepository implements ProductRepository {
         return products.tailMap(afterId, false)
                 .values()
                 .stream()
-                .limit(5)
+                .limit(limit)
                 .toList();
     }
 

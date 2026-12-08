@@ -33,6 +33,13 @@ kodastore:
   product:
     min-price: 1000
     max-page-size: 100
+  
+  export:
+    enabled: false
+
+  storage:
+    root-directory: ${STORAGE_ROOT:./storage/products}
+    max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}
 
 springdoc:
   api-docs:
