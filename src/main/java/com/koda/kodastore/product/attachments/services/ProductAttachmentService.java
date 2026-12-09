@@ -12,10 +12,12 @@ import java.util.concurrent.Semaphore;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.koda.kodastore.product.attachments.models.AttachmentDownload;
 import com.koda.kodastore.product.attachments.models.ProductAttachment;
 import com.koda.kodastore.product.attachments.repositories.AttachmentRepository;
 import com.koda.kodastore.product.exception.ProductNotFoundException;
@@ -152,6 +154,39 @@ public class ProductAttachmentService {
 
             // 12. Kembalikan permit meskipun proses gagal.
             processingPermits.release();
+        }
+    }
+
+    public AttachmentDownload download(
+            long productId,
+            UUID fileId) {
+
+        // Memastikan produk masih tersedia.
+        requireProduct(productId);
+
+        // Mencari metadata dan memastikan file milik produk.
+        ProductAttachment attachment = attachmentRepository.findById(fileId)
+
+                .filter(item -> item.productId() == productId)
+
+                .orElseThrow(() -> new AttachmentException(
+                        HttpStatus.NOT_FOUND,
+                        "Attachment not found"));
+
+        try {
+
+            // Mengambil resource file berdasarkan UUID.
+            Resource resource = storageService.load(attachment.id());
+
+            return new AttachmentDownload(
+                    attachment,
+                    resource);
+
+        } catch (IOException e) {
+
+            throw new UncheckedIOException(
+                    "Unable to load attachment",
+                    e);
         }
     }
 

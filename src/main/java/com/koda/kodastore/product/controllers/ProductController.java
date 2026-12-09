@@ -1,13 +1,11 @@
 package com.koda.kodastore.product.controllers;
 
 import java.net.URI;
-import java.util.Map;
 import java.util.Objects;
 
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,7 +20,6 @@ import com.koda.kodastore.product.dtos.ProductPageResponse;
 import com.koda.kodastore.product.dtos.ProductResponse;
 import com.koda.kodastore.product.dtos.SaveProductRequest;
 import com.koda.kodastore.product.exception.ProductNotFoundException;
-import com.koda.kodastore.product.exception.ProductRuleViolationException;
 import com.koda.kodastore.product.services.ProductService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -115,24 +112,11 @@ public class ProductController {
                                 : ResponseEntity.notFound().build();
         }
 
-        @ExceptionHandler(ProductRuleViolationException.class)
-        public ResponseEntity<Map<String, String>> handleBusinessRule(ProductRuleViolationException e) {
-                return ResponseEntity
-                                .status(422)
-                                .body(Map.of("message", e.getMessage()));
-        }
-
-        // @GetMapping
-        // public ResponseEntity<ProductPage> findPage(@RequestParam(required = false,
-        // defaultValue = "0") Long cursor,
-        // @RequestParam(name = "size", defaultValue = "10") int limit) {
-        // if (limit <= 0 || limit > 100) {
-        // return ResponseEntity.badRequest().build();
+        // @ExceptionHandler(ProductRuleViolationException.class)
+        // public ResponseEntity<Map<String, String>>
+        // handleBusinessRule(ProductRuleViolationException e) {
+        // return ResponseEntity
+        // .status(422)
+        // .body(Map.of("message", e.getMessage()));
         // }
-        // if (cursor != null && cursor < 0) {
-        // throw new IllegalArgumentException("tidak boleh negative");
-        // }
-        // return ResponseEntity.ok(service.findPage(cursor, limit));
-        // }
-
 }
